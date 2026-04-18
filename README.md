@@ -1,51 +1,78 @@
-# TryClaudeDesign — yogo
+# yogo — Korean tech marketplace
 
-A Korean tech marketplace prototype built from a Claude Design handoff.
-
-## What's here
-
-`yogo.html` is the entry point: a fully interactive, 11-screen mobile web app inside an iOS 26 device frame.
-
-Screens: Onboarding → Home · Category · Search · PDP · Cart · Checkout · Order Complete · Live · Reviews · My Page.
-
-Real state: add-to-cart with flying-dot animation, swipeable PDP carousel, filter/sort sheet, pull-to-refresh, toasts, dawn-delivery (새벽배송) badges, animated order confirmation, live chat simulation.
+A production-grade Next.js rebuild of a Claude Design prototype (the `prototype/` folder has the original HTML/JSX handoff).
 
 ## Stack
 
-- React 18 + Babel standalone (in-browser JSX) via CDN
-- Pretendard Variable via jsDelivr
-- No build step, no dependencies to install
+- Next.js 16 (App Router, Turbopack) + React 19
+- TypeScript + Tailwind CSS v4
+- Zustand (cart + onboarding persistence via localStorage)
+- Pretendard Variable font via jsDelivr
 
-Structure:
-
-```
-yogo.html        entry + inlined design-system CSS + root App
-ios-frame.jsx    iOS 26 liquid-glass device frame
-shared.jsx       Icon set + mock product data
-components.jsx   UI atoms: ProductCard, Stepper, Toast, TabBar, pull-to-refresh
-screens-1.jsx    Onboarding, Home
-screens-2.jsx    Category, Search
-screens-3.jsx    PDP + inline reviews
-screens-4.jsx    Cart, Checkout
-screens-5.jsx    Order Complete, Live, Reviews, My Page
-```
-
-## Run it
-
-Because the prototype loads `.jsx` scripts dynamically, it must be served over HTTP (not `file://`):
+## Run locally
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000/yogo.html
+npm install
+npm run dev
+# http://localhost:3000
 ```
+
+### Open on your phone
+
+The dev server binds to all interfaces. Start it with:
+
+```bash
+npm run dev -- --hostname 0.0.0.0
+```
+
+Find your Mac's LAN IP (`ipconfig getifaddr en0`), then open `http://<that-ip>:3000/home` on your phone (must be on the same Wi-Fi). Tap the Safari share sheet → **Add to Home Screen** to install as a PWA.
+
+## Routes
+
+| Path | Screen |
+|---|---|
+| `/onboarding` | 3-slide intro + phone login |
+| `/home` | Feed + hero + dawn strip + daily deal + trending grid |
+| `/category` | Left-rail categories + top-in-category list |
+| `/search` | Recent + trending; filter/sort sheet |
+| `/product/[id]` | Image carousel, specs/reviews/QA tabs, buy sheet |
+| `/cart` | Multi-select, per-item qty, dawn-cutoff banner |
+| `/checkout` | Address, delivery mode, payment, summary |
+| `/order/complete` | Animated check + dawn tracker |
+| `/live` | Full-bleed livestream with simulated chat + hearts |
+| `/reviews/[id]` | Full reviews list |
+| `/my` | Profile, orders grid, quick actions, settings |
+
+The bottom tab bar groups home/category/live/cart/my under `(tabs)`.
 
 ## Design tokens
 
-- Accent: electric blue `oklch(0.56 0.22 258)`
-- Ink-1 `#0B0D12` · sale red `#F23648` · dawn teal `oklch(0.58 0.17 195)`
-- Radii: 10 / 12 / 14 / 20px
-- Font: Pretendard Variable
+Defined as CSS variables in `app/globals.css` and exposed to Tailwind via `@theme inline`:
 
-## Dev nav
+- Accent `oklch(0.56 0.22 258)` (electric blue)
+- Ink: `#0B0D12` · Sale red `#F23648` · Dawn teal `oklch(0.58 0.17 195)`
+- Radii 10 / 12 / 14 / 20px · font Pretendard
 
-Below the phone frame is a route-hopper chip row for jumping between screens without replaying flows.
+## Structure
+
+```
+app/
+  (tabs)/       tab-bar layout + home, category, live, cart, my
+  onboarding/   login flow
+  product/[id]/ PDP
+  search/       search modal
+  checkout/     checkout flow
+  order/complete/  success screen
+  reviews/[id]/ full reviews
+  layout.tsx    root + ToastProvider + PWA manifest
+  page.tsx      redirects onboarded users → /home
+  globals.css   design tokens + keyframes
+components/ui/  ProductCard, TabBar, TopBar, Toast, Stepper, Checkbox, Badge, Placeholder
+components/     ReviewsBlock
+lib/            icons.tsx, data.ts, store.ts (Zustand)
+prototype/      original HTML/JSX handoff (reference)
+```
+
+## Deploy
+
+Deploy to Vercel (GitHub integration or `vercel --prod`). PWA manifest is at `/manifest.webmanifest`.

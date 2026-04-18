@@ -1,0 +1,362 @@
+@import url("https://cdn.jsdelivr.net/npm/pretendard/dist/web/variable/pretendardvariable.min.css");
+@import "tailwindcss";
+
+:root {
+  --accent: oklch(0.56 0.22 258);
+  --accent-ink: #fff;
+  --accent-soft: oklch(0.96 0.04 258);
+
+  --ink-1: #0B0D12;
+  --ink-2: #2B2F38;
+  --ink-3: #5A6170;
+  --ink-4: #8E96A4;
+  --line: #E7E9EE;
+  --line-2: #F1F2F5;
+  --bg: #FFFFFF;
+  --bg-2: #F7F8FA;
+  --bg-3: #EEF0F4;
+
+  --sale: #F23648;
+  --success: #0BA56A;
+  --warn: #F59E0B;
+  --dawn: oklch(0.58 0.17 195);
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@theme inline {
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sale: var(--sale);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-dawn: var(--dawn);
+  --font-sans: var(--font);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink-1);
+  background: var(--bg);
+  font-feature-settings: 'ss01', 'ss02';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: contain;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+
+input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── scrollbars hidden on scrollable containers ── */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge-dawn { background: #E9F7F5; color: var(--dawn); }
+.badge-sale { background: #FFE9EC; color: var(--sale); }
+.badge-new { background: var(--ink-1); color: #fff; }
+.badge-member { background: #F0F3FF; color: var(--accent); }
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── chips ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.chip.active {
+  background: var(--ink-1);
+  color: #fff;
+  border-color: var(--ink-1);
+}
+.chip.line {
+  background: transparent;
+  border-color: var(--line);
+}
+
+/* ── buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform .08s ease, background .15s ease;
+  user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  height: 52px;
+  padding: 0 20px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.btn-primary:disabled { background: var(--bg-3); color: var(--ink-4); }
+.btn-ghost {
+  background: var(--bg-2);
+  color: var(--ink-1);
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.btn-line {
+  border: 1px solid var(--line);
+  color: var(--ink-1);
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  background: transparent;
+}
+
+/* ── placeholder (striped image stand-in) ── */
+.prod-img {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background-image: repeating-linear-gradient(135deg, #EEF1F6 0 10px, #E5E9F0 10px 20px);
+  position: relative;
+  overflow: hidden;
+}
+.placeholder-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  color: rgba(30, 40, 60, 0.4);
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 8px;
+}
+
+/* ── stepper ── */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 32px;
+  background: var(--bg);
+}
+.stepper button {
+  width: 30px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+.stepper button:disabled { color: var(--ink-4); }
+.stepper .qty {
+  width: 34px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--line-2);
+  border-right: 1px solid var(--line-2);
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ── checkbox ── */
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition: all .15s ease;
+  flex-shrink: 0;
+}
+.checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox.checked svg { color: #fff; }
+.checkbox.square { border-radius: 4px; }
+
+/* ── dividers ── */
+.divider { height: 1px; background: var(--line-2); }
+.divider-thick { height: 8px; background: var(--bg-2); }
+
+/* ── animations ── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--fx, 0), var(--fy, -300px)) scale(0.3); opacity: 0; }
+}
+@keyframes cart-bounce {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  50% { transform: scale(0.9); }
+  70% { transform: scale(1.1); }
+}
+@keyframes heart-float {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+  30% { opacity: 1; transform: translate(-20px, -60px) scale(1.2); }
+  100% { opacity: 0; transform: translate(20px, -180px) scale(0.8); }
+}
+.animate-toast-in { animation: toast-in .25s ease; }
+.animate-slide-up { animation: slide-up .28s cubic-bezier(.2,.9,.3,1); }
+.animate-fade-in { animation: fade-in .2s ease; }
+.cart-bounce { animation: cart-bounce .5s ease; }
+.fly-dot {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  z-index: 60;
+  pointer-events: none;
+  animation: fly .65s cubic-bezier(.4, .0, .6, 1) forwards;
+}
+
+/* ── safe area helpers for PWA on iPhone ── */
+.safe-top-pad { padding-top: max(16px, env(safe-area-inset-top)); }
+.safe-bottom-pad { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.safe-bottom-pad-tab { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+/* ── prod-card basics ── */
+.prod-brand {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.prod-title {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-1);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.prod-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.prod-discount {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--sale);
+}
+.prod-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+.prod-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.prod-star {
+  color: var(--ink-1);
+  font-weight: 600;
+}
