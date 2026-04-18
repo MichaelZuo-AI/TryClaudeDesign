@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>yogo · Korean E-commerce</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Korean E-commerce Web App — Design System
+   Electric blue accent · minimal · Korean density cues where useful
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Accent (tweakable) */
+  --accent: oklch(0.56 0.22 258);
+  --accent-ink: #fff;
+  --accent-soft: oklch(0.96 0.04 258);
+
+  /* Neutrals — cool, low-sat */
+  --ink-1: #0B0D12;
+  --ink-2: #2B2F38;
+  --ink-3: #5A6170;
+  --ink-4: #8E96A4;
+  --line: #E7E9EE;
+  --line-2: #F1F2F5;
+  --bg: #FFFFFF;
+  --bg-2: #F7F8FA;
+  --bg-3: #EEF0F4;
+
+  /* Semantic */
+  --sale: #F23648;
+  --success: #0BA56A;
+  --warn: #F59E0B;
+  --dawn: oklch(0.58 0.17 195); /* 새벽배송 teal-ish */
+
+  /* Type */
+  --font: 'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --base-size: 14;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+
+  /* Density (tweakable) */
+  --dense: 1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--ink-1);
+  background: #D9DCE3;
+  font-feature-settings: 'ss01', 'ss02';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
+input, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ─── App shell ─── */
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  gap: 16px;
+}
+.stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.stage-title {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.stage-sub { font-size: 12px; color: var(--ink-4); max-width: 420px; text-align: center; line-height: 1.5; }
+
+.viewport {
+  width: 402px; height: 874px;
+  background: var(--bg);
+  overflow: hidden;
+  position: relative;
+  font-size: calc(1px * var(--base-size));
+}
+.viewport.framed {
+  /* inside iOS device — no border-radius needed */
+}
+.viewport.raw {
+  border-radius: 28px;
+  box-shadow: 0 30px 60px rgba(10,15,30,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+}
+
+/* ─── Scrollable screen body ─── */
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+}
+.screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.screen-scroll::-webkit-scrollbar { display: none; }
+
+/* top safe area when inside iOS frame */
+.safe-top { height: 54px; }
+.safe-bottom { height: 34px; }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; border-radius: 10px; font-weight: 600;
+  transition: transform .08s ease, background .15s ease;
+  user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--accent); color: var(--accent-ink);
+  height: 52px; padding: 0 20px; font-size: 15px; border-radius: 12px;
+}
+.btn-primary:disabled { background: var(--bg-3); color: var(--ink-4); }
+.btn-ghost {
+  background: var(--bg-2); color: var(--ink-1);
+  height: 44px; padding: 0 16px; font-size: 14px;
+}
+.btn-line {
+  border: 1px solid var(--line); color: var(--ink-1);
+  height: 44px; padding: 0 16px; font-size: 14px;
+}
+.btn-sm { height: 34px; font-size: 13px; padding: 0 12px; }
+
+/* ─── Chips ─── */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 32px; padding: 0 12px; border-radius: 999px;
+  background: var(--bg-2); color: var(--ink-2);
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.chip.active {
+  background: var(--ink-1); color: #fff; border-color: var(--ink-1);
+}
+.chip.line { background: transparent; border-color: var(--line); }
+
+/* ─── Badges ─── */
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 18px; padding: 0 5px; border-radius: 3px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge-dawn { background: #E9F7F5; color: var(--dawn); }
+.badge-sale { background: #FFE9EC; color: var(--sale); }
+.badge-new  { background: var(--ink-1); color: #fff; }
+.badge-member { background: #F0F3FF; color: var(--accent); }
+
+/* ─── Headers ─── */
+.top-bar {
+  height: 48px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px;
+  background: var(--bg);
+  position: sticky; top: 0; z-index: 20;
+  border-bottom: 1px solid var(--line-2);
+}
+.top-bar.clear { border-bottom: 0; }
+.top-bar-title {
+  font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+  flex: 1; text-align: center;
+}
+
+/* search */
+.search-box {
+  flex: 1; height: 38px; padding: 0 12px;
+  background: var(--bg-2); border-radius: 10px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink-3);
+}
+.search-box input {
+  flex: 1; border: 0; background: transparent; outline: none;
+  font-size: 14px; color: var(--ink-1);
+}
+
+/* ─── Product card ─── */
+.prod-card { display: flex; flex-direction: column; gap: 8px; }
+.prod-img {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, #EEF1F6 0 10px, #E5E9F0 10px 20px);
+  position: relative; overflow: hidden;
+}
+.prod-img .placeholder-label {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-size: 10px; color: rgba(30,40,60,0.4); letter-spacing: 0.04em;
+  text-align: center; padding: 8px;
+}
+.prod-img .prod-badge-row {
+  position: absolute; top: 8px; left: 8px; display: flex; gap: 4px;
+}
+.prod-img .heart {
+  position: absolute; bottom: 8px; right: 8px;
+  width: 28px; height: 28px; border-radius: 999px;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(4px);
+  display: grid; place-items: center;
+}
+.prod-brand {
+  font-size: 11px; font-weight: 600; color: var(--ink-3);
+  letter-spacing: 0.02em; text-transform: uppercase;
+}
+.prod-title {
+  font-size: 13px; line-height: 1.35; color: var(--ink-1);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.prod-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.prod-discount { font-size: 15px; font-weight: 800; color: var(--sale); }
+.prod-price { font-size: 15px; font-weight: 800; color: var(--ink-1); font-variant-numeric: tabular-nums; }
+.prod-price-was { font-size: 11px; color: var(--ink-4); text-decoration: line-through; }
+.prod-meta {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--ink-3);
+}
+.prod-star { color: var(--ink-1); font-weight: 600; }
+
+/* ─── Bottom tab bar ─── */
+.tabbar {
+  height: 64px;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line-2);
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(16px);
+  position: relative; z-index: 30;
+}
+.tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; color: var(--ink-4);
+  font-size: 10px; font-weight: 600;
+  position: relative;
+}
+.tab.active { color: var(--ink-1); }
+.tab.active::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 2px; background: var(--ink-1); border-radius: 2px;
+}
+.tab svg { width: 22px; height: 22px; }
+
+/* ─── Toast ─── */
+.toast-wrap {
+  position: absolute; bottom: 80px; left: 16px; right: 16px;
+  z-index: 100; pointer-events: none;
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.toast {
+  background: var(--ink-1); color: #fff;
+  padding: 12px 18px; border-radius: 12px;
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  animation: toast-in .25s ease;
+  max-width: 100%;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ─── Sheet / modal ─── */
+.sheet-backdrop {
+  position: absolute; inset: 0; z-index: 90;
+  background: rgba(10,12,20,0.4);
+  animation: fade-in .2s ease;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.sheet {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--bg); border-radius: 20px 20px 0 0;
+  padding: 8px 0 12px;
+  animation: slide-up .28s cubic-bezier(.2,.9,.3,1);
+  max-height: 85%;
+  display: flex; flex-direction: column;
+}
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-grabber {
+  width: 40px; height: 4px; border-radius: 2px;
+  background: var(--line); margin: 8px auto 0;
+}
+
+/* ─── Pull to refresh ─── */
+.ptr {
+  height: 0; overflow: hidden; transition: height .3s ease;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-3); font-size: 12px;
+}
+.ptr.active { height: 48px; }
+.ptr .spin {
+  width: 18px; height: 18px; border-radius: 999px;
+  border: 2px solid var(--line); border-top-color: var(--accent);
+  animation: spin .7s linear infinite; margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Misc ─── */
+.divider { height: 1px; background: var(--line-2); }
+.divider-thick { height: 8px; background: var(--bg-2); }
+.pill-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent);
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* quantity stepper */
+.stepper {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  height: 32px; background: var(--bg);
+}
+.stepper button {
+  width: 30px; height: 100%;
+  display: grid; place-items: center;
+  color: var(--ink-2);
+}
+.stepper button:disabled { color: var(--ink-4); }
+.stepper .qty {
+  width: 34px; text-align: center;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2);
+  height: 100%; display: grid; place-items: center;
+}
+
+/* animate add-to-cart ping */
+@keyframes fly {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--fx,0), var(--fy,-300px)) scale(0.3); opacity: 0; }
+}
+.fly-dot {
+  position: absolute; width: 20px; height: 20px; border-radius: 999px;
+  background: var(--accent); z-index: 60; pointer-events: none;
+  animation: fly .65s cubic-bezier(.4,.0,.6,1) forwards;
+}
+
+/* cart bounce */
+@keyframes cart-bounce {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  50% { transform: scale(0.9); }
+  70% { transform: scale(1.1); }
+}
+.cart-bounce { animation: cart-bounce .5s ease; }
+
+/* checkbox */
+.checkbox {
+  width: 20px; height: 20px; border-radius: 999px;
+  border: 1.5px solid var(--line); display: grid; place-items: center;
+  transition: all .15s ease; flex-shrink: 0;
+}
+.checkbox.checked {
+  background: var(--accent); border-color: var(--accent);
+}
+.checkbox.checked svg { color: #fff; }
+.checkbox.square { border-radius: 4px; }
+
+/* Tweaks panel */
+.tweaks {
+  position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+  width: 280px;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+  padding: 16px; font-family: var(--font);
+  font-size: 13px;
+}
+.tweaks h3 {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.tweak-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.tweak-row label { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.swatches { display: flex; gap: 6px; }
+.swatch {
+  width: 28px; height: 28px; border-radius: 999px;
+  cursor: pointer; border: 2px solid transparent;
+  transition: transform .1s ease;
+}
+.swatch.active { border-color: var(--ink-1); }
+.seg {
+  display: flex; background: var(--bg-2); border-radius: 8px; padding: 2px;
+}
+.seg button {
+  flex: 1; height: 28px; border-radius: 6px;
+  font-size: 11px; font-weight: 600; color: var(--ink-3);
+}
+.seg button.active { background: #fff; color: var(--ink-1); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="screens-1.jsx"></script>
+<script type="text/babel" src="screens-2.jsx"></script>
+<script type="text/babel" src="screens-3.jsx"></script>
+<script type="text/babel" src="screens-4.jsx"></script>
+<script type="text/babel" src="screens-5.jsx"></script>
+
+<script type="text/babel">
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "accent": "blue",
+  "density": "comfortable",
+  "font": "pretendard",
+  "frame": true
+}/*EDITMODE-END*/;
+
+const ACCENTS = {
+  blue:  { c: 'oklch(0.56 0.22 258)', soft: 'oklch(0.96 0.04 258)' },
+  green: { c: 'oklch(0.64 0.18 148)', soft: 'oklch(0.96 0.04 148)' },
+  coral: { c: 'oklch(0.66 0.19 28)',  soft: 'oklch(0.96 0.04 28)'  },
+  amber: { c: 'oklch(0.74 0.17 72)',  soft: 'oklch(0.97 0.05 72)'  },
+  ink:   { c: 'oklch(0.22 0.02 252)', soft: 'oklch(0.95 0.005 252)' },
+};
+const FONTS = {
+  pretendard: "'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif",
+  system:     "-apple-system, 'SF Pro Text', system-ui, Roboto, sans-serif",
+  serif:      "'Pretendard Variable', 'IBM Plex Sans KR', Georgia, serif",
+};
+const DENSITY = { compact: 13, comfortable: 14, spacious: 15 };
+
+function App() {
+  const [tweaks, setTweaks] = React.useState(TWEAKS);
+  const [editMode, setEditMode] = React.useState(false);
+  const [route, setRoute] = React.useState(() => localStorage.getItem('yogo-route') || 'onboarding');
+  const [product, setProduct] = React.useState(null);
+  const [cart, setCart] = React.useState([]);
+  const [checkoutItems, setCheckoutItems] = React.useState([]);
+  const [completedOrder, setCompletedOrder] = React.useState(null);
+
+  React.useEffect(() => localStorage.setItem('yogo-route', route), [route]);
+
+  // apply tweaks to CSS vars
+  React.useEffect(() => {
+    const accent = ACCENTS[tweaks.accent] || ACCENTS.blue;
+    document.documentElement.style.setProperty('--accent', accent.c);
+    document.documentElement.style.setProperty('--accent-soft', accent.soft);
+    document.documentElement.style.setProperty('--font', FONTS[tweaks.font] || FONTS.pretendard);
+    document.documentElement.style.setProperty('--base-size', DENSITY[tweaks.density] || 14);
+  }, [tweaks]);
+
+  // Tweaks protocol
+  React.useEffect(() => {
+    const handler = (e) => {
+      if (e.data?.type === '__activate_edit_mode') setEditMode(true);
+      if (e.data?.type === '__deactivate_edit_mode') setEditMode(false);
+    };
+    window.addEventListener('message', handler);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', handler);
+  }, []);
+
+  const updateTweak = (k, v) => {
+    const next = { ...tweaks, [k]: v };
+    setTweaks(next);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [k]: v } }, '*');
+  };
+
+  const addToCart = (p, qty = 1) => {
+    setCart(c => {
+      const ex = c.find(i => i.id === p.id);
+      if (ex) return c.map(i => i.id === p.id ? { ...i, qty: i.qty + qty } : i);
+      return [...c, { ...p, qty }];
+    });
+  };
+
+  const nav = (r) => { setRoute(r); };
+  const goProduct = (p) => { setProduct(p); setRoute('pdp'); };
+  const goBack = () => {
+    if (route === 'pdp') setRoute('home');
+    else if (route === 'search') setRoute('home');
+    else if (route === 'checkout') setRoute('cart');
+    else if (route === 'reviews') setRoute('pdp');
+    else setRoute('home');
+  };
+
+  const TAB_ROUTES = ['home', 'category', 'live', 'cart', 'my'];
+  const isTabRoute = TAB_ROUTES.includes(route);
+  const activeTab = isTabRoute ? route : ({
+    pdp: 'home', search: 'home', checkout: 'cart', complete: 'cart', reviews: 'home'
+  })[route];
+
+  let screen = null;
+  if (route === 'onboarding') screen = <Onboarding onDone={() => setRoute('home')} />;
+  else if (route === 'home') screen = <Home onNav={nav} onProduct={goProduct} />;
+  else if (route === 'category') screen = <Category onNav={nav} onProduct={goProduct} />;
+  else if (route === 'search') screen = <Search onBack={goBack} onProduct={goProduct} onNav={nav} />;
+  else if (route === 'pdp') screen = <PDP product={product || PRODUCTS[0]} onBack={goBack} onNav={nav} addToCart={addToCart} />;
+  else if (route === 'cart') screen = <Cart items={cart} setItems={setCart} onProduct={goProduct} onNav={nav} onCheckout={(sel) => { setCheckoutItems(sel); setRoute('checkout'); }} />;
+  else if (route === 'checkout') screen = <Checkout items={checkoutItems} onBack={goBack} onComplete={(o) => { setCompletedOrder(o); setCart([]); setRoute('complete'); }} />;
+  else if (route === 'complete') screen = <OrderComplete order={completedOrder || { total: 0 }} onNav={nav} />;
+  else if (route === 'live') screen = <Live onProduct={goProduct} onNav={nav} />;
+  else if (route === 'reviews') screen = <Reviews product={product} onBack={goBack} />;
+  else if (route === 'my') screen = <MyPage onNav={nav} onProduct={goProduct} />;
+
+  const hideTabBar = ['onboarding', 'pdp', 'checkout', 'complete', 'live'].includes(route);
+
+  const viewport = (
+    <div className={`viewport ${tweaks.frame ? 'framed' : 'raw'}`}>
+      <ToastHost>
+        <div className="screen">
+          {screen}
+          {!hideTabBar && <TabBar route={activeTab} onNav={nav} />}
+        </div>
+      </ToastHost>
+    </div>
+  );
+
+  return (
+    <div className="stage">
+      <div className="stage-col">
+        <div className="stage-title">yogo · electric blue edition</div>
+        <div className="stage-sub">
+          A fully interactive Korean tech marketplace. 11 screens, real state, dawn delivery.
+          Try: onboarding → search → tap a product → add to cart → checkout.
+        </div>
+
+        {tweaks.frame
+          ? <IOSDevice>{viewport}</IOSDevice>
+          : viewport}
+
+        {/* Dev nav for quick hopping between routes */}
+        <div style={{
+          display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center',
+          maxWidth: 420, marginTop: 8,
+        }}>
+          {['onboarding','home','category','search','pdp','cart','checkout','complete','live','reviews','my'].map(r => (
+            <button key={r} onClick={() => {
+              if (r === 'pdp' && !product) setProduct(PRODUCTS[0]);
+              if (r === 'checkout' && checkoutItems.length === 0) setCheckoutItems(cart.length ? cart : [{ ...PRODUCTS[0], qty: 1 }]);
+              if (r === 'complete' && !completedOrder) setCompletedOrder({ total: 189000, items: [PRODUCTS[0]] });
+              setRoute(r);
+            }} style={{
+              padding: '4px 10px', fontSize: 11, borderRadius: 999,
+              background: route === r ? '#0B0D12' : '#fff',
+              color: route === r ? '#fff' : '#5A6170',
+              border: '1px solid #E7E9EE', fontWeight: 600,
+            }}>{r}</button>
+          ))}
+        </div>
+      </div>
+
+      {editMode && (
+        <div className="tweaks">
+          <h3>Tweaks</h3>
+          <div className="tweak-row">
+            <label>Accent</label>
+            <div className="swatches">
+              {Object.entries(ACCENTS).map(([k, v]) => (
+                <div key={k}
+                  className={`swatch ${tweaks.accent === k ? 'active' : ''}`}
+                  style={{ background: v.c }}
+                  onClick={() => updateTweak('accent', k)} />
+              ))}
+            </div>
+          </div>
+          <div className="tweak-row">
+            <label>Density</label>
+            <div className="seg">
+              {['compact','comfortable','spacious'].map(d => (
+                <button key={d} className={tweaks.density === d ? 'active' : ''} onClick={() => updateTweak('density', d)}>
+                  {d}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="tweak-row">
+            <label>Font</label>
+            <div className="seg">
+              {Object.keys(FONTS).map(f => (
+                <button key={f} className={tweaks.font === f ? 'active' : ''} onClick={() => updateTweak('font', f)}>
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="tweak-row">
+            <label>Device frame</label>
+            <div className="seg">
+              <button className={tweaks.frame ? 'active' : ''} onClick={() => updateTweak('frame', true)}>iOS</button>
+              <button className={!tweaks.frame ? 'active' : ''} onClick={() => updateTweak('frame', false)}>Web only</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
